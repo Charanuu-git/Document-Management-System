@@ -1,0 +1,19 @@
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: dms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass #your pass
+      MYSQL_DATABASE: dms_db #your db name
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+
+  adminer:
+    image: adminer
+    ports:
+      - "8081:8080"
+    depends_on:
+      - mysql

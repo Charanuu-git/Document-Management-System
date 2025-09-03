@@ -1,0 +1,21 @@
+
+CREATE DATABASE IF NOT EXISTS dms_db;
+USE dms_db;
+
+CREATE TABLE IF NOT EXISTS documents (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  file_name VARCHAR(255),
+  file_size BIGINT,
+  upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  uploaded_by VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS upload_sessions (
+  id VARCHAR(64) PRIMARY KEY,
+  file_name VARCHAR(255) NOT NULL,
+  total_chunks INT NOT NULL,
+  received_chunks INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

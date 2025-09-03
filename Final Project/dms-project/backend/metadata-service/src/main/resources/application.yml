@@ -1,0 +1,23 @@
+
+server:
+  port: 8082
+
+spring:
+  application:
+    name: metadata-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/dms_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: rootpass
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
